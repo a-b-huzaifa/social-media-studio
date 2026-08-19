@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: social_studio
+    ports:
+      - "5432:5432"
+    volumes:
+      - social_studio_data:/var/lib/postgresql/data
+volumes:
+  social_studio_data:
