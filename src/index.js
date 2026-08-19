@@ -4,6 +4,8 @@ import ingestRouter from './routes/ingest.js';
 import generateVariantsRouter from './routes/generateVariants.js';
 import reviewVariantsRouter from './routes/reviewVariants.js';
 import scheduleRouter from './routes/schedule.js';
+import publishHistoryRouter from './routes/publishHistory.js';
+import { startWorker } from './jobs/worker.js';
 
 dotenv.config();
 
@@ -17,6 +19,7 @@ app.use(ingestRouter);
 app.use(generateVariantsRouter);
 app.use(reviewVariantsRouter);
 app.use(scheduleRouter);
+app.use(publishHistoryRouter);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -32,11 +35,12 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start listener only when run directly as main script
+// Start listener and background worker only when run directly as main script
 const isMain = process.argv[1] && (process.argv[1].endsWith('src\\index.js') || process.argv[1].endsWith('src/index.js') || process.argv[1].endsWith('index.js'));
 if (isMain && process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
     console.log(`Social Media Studio API running on port ${PORT}`);
+    startWorker(5000);
   });
 }
 
