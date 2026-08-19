@@ -1,0 +1,38 @@
+run: npm start
+seed: node seed.js
+test: npm test
+base_url: http://localhost:3000
+endpoints:
+  - method: POST
+    path: /posts/ingest
+    description: Ingests content from a URL or raw markdown text
+  - method: POST
+    path: /posts/:id/variants/generate
+    description: Generates platform-tailored copy and blocks non-compliant variants
+  - method: GET
+    path: /variants
+    description: Lists variants with optional status filter (e.g. ?status=draft)
+  - method: GET
+    path: /variants/:id
+    description: Retrieves full variant details alongside source post content
+  - method: POST
+    path: /variants/:id/approve
+    description: Human review approval gate; transitions variant to approved status
+  - method: POST
+    path: /variants/:id/reject
+    description: Rejection transition with optional reviewer note
+  - method: PATCH
+    path: /variants/:id
+    description: Pre-approval copy editing with automatic constraint re-validation
+  - method: POST
+    path: /variants/:id/schedule
+    description: Schedules an approved variant with idempotent slot allocation
+  - method: GET
+    path: /publish-history
+    description: Full chronological audit log of all publishing attempts
+  - method: GET
+    path: /variants/:id/history
+    description: Detailed attempt history for a specific variant
+  - method: GET
+    path: /health
+    description: Service health check
