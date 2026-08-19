@@ -1,4 +1,4 @@
-import { TelegramPublisher } from './TelegramPublisher.js';
+import { DiscordPublisher } from './DiscordPublisher.js';
 import { MockXPublisher } from './MockXPublisher.js';
 import { MockLinkedInPublisher } from './MockLinkedInPublisher.js';
 
@@ -8,7 +8,7 @@ import { MockLinkedInPublisher } from './MockLinkedInPublisher.js';
  * about concrete adapter classes.
  */
 const publisherInstances = {
-  telegram: new TelegramPublisher(),
+  discord: new DiscordPublisher(),
   mock_x: new MockXPublisher(),
   mock_linkedin: new MockLinkedInPublisher()
 };
@@ -16,7 +16,7 @@ const publisherInstances = {
 /**
  * Returns the SocialPublisher adapter for the specified platform.
  * 
- * @param {string} platformKey - 'telegram' | 'mock_x' | 'mock_linkedin'
+ * @param {string} platformKey - 'discord' | 'mock_x' | 'mock_linkedin'
  * @returns {import('./SocialPublisher.js').SocialPublisher}
  */
 export function getPublisher(platformKey) {

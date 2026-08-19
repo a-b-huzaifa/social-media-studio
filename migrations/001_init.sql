@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS posts (
 CREATE TABLE IF NOT EXISTS variants (
     id SERIAL PRIMARY KEY,
     post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
-    platform VARCHAR(50) NOT NULL CHECK (platform IN ('telegram', 'mock_x', 'mock_linkedin')),
+    platform VARCHAR(50) NOT NULL CHECK (platform IN ('discord', 'mock_x', 'mock_linkedin')),
     content TEXT NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'approved', 'rejected', 'published')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

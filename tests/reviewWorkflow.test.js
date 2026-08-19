@@ -23,8 +23,8 @@ describe('Stage 3: Human Review Workflow Suite', () => {
     // Create draft variants
     draftVariant = await createVariant(
       testPost.id,
-      'telegram',
-      '📢 Initial draft variant for Telegram channel #Tech #Database',
+      'discord',
+      '📢 Initial draft variant for Discord channel #Tech #Database',
       'draft'
     );
 
@@ -61,7 +61,7 @@ describe('Stage 3: Human Review Workflow Suite', () => {
 
       assert.equal(res.status, 200);
       assert.equal(res.body.id, draftVariant.id);
-      assert.equal(res.body.platform, 'telegram');
+      assert.equal(res.body.platform, 'discord');
       assert.equal(res.body.post_title, 'Database Sharding Patterns');
       assert.match(res.body.post_content, /Database sharding partitions massive datasets/);
     });
@@ -103,8 +103,8 @@ describe('Stage 3: Human Review Workflow Suite', () => {
     before(async () => {
       rejectableVariant = await createVariant(
         testPost.id,
-        'telegram',
-        'Draft telegram copy to be rejected #Dev',
+        'discord',
+        'Draft discord copy to be rejected #Dev',
         'draft'
       );
     });

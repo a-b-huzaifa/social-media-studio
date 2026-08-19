@@ -4,7 +4,7 @@ import { pool } from '../db.js';
  * Inserts a new variant for a post.
  * 
  * @param {number|string} postId - Root post ID
- * @param {string} platform - 'telegram' | 'mock_x' | 'mock_linkedin'
+ * @param {string} platform - 'discord' | 'mock_x' | 'mock_linkedin'
  * @param {string} content - Variant text content
  * @param {string} status - Initial status ('draft' | 'approved' | 'rejected' | 'published')
  * @returns {Promise<Object>} Created variant record

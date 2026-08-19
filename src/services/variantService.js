@@ -31,7 +31,7 @@ function getExcerpt(text, targetLength) {
  * aligned with each platform's constraint profile.
  * 
  * @param {Object} post - Post object ({ title, content })
- * @param {string} platform - Platform key ('telegram' | 'mock_x' | 'mock_linkedin')
+ * @param {string} platform - Platform key ('discord' | 'mock_x' | 'mock_linkedin')
  * @returns {string} Platform-specific formatted text
  */
 export function generateVariant(post, platform) {
@@ -40,7 +40,7 @@ export function generateVariant(post, platform) {
 
   switch (platform) {
     case 'mock_x': {
-      // Limit to ~230 chars to leave space for hashtags while strictly staying under 280 chars
+      // Limit to ~220 chars to leave space for hashtags while strictly staying under 280 chars
       const excerpt = getExcerpt(cleanBody, 220);
       const hashtags = '#Tech #Dev #Systems';
       return `${excerpt}\n\n${hashtags}`;
@@ -55,12 +55,12 @@ export function generateVariant(post, platform) {
       return `${header}${excerpt}${footer}`;
     }
 
-    case 'telegram': {
-      // Community channel broadcast with rich formatting and takeaways
-      const header = `📢 ${title}\n\n`;
+    case 'discord': {
+      // Community channel broadcast with rich formatting and takeaways (Discord max 2000 chars)
+      const header = `📢 **${title}**\n\n`;
       const footer = `\n\n🔗 Follow along for more deep dives!\n\n#DevCommunity #SoftwareEngineering #Architecture #Backend #Tech`;
-      const availableLength = 4096 - header.length - footer.length;
-      const excerpt = getExcerpt(cleanBody, Math.max(availableLength, 800));
+      const availableLength = 2000 - header.length - footer.length;
+      const excerpt = getExcerpt(cleanBody, Math.max(availableLength, 500));
       return `${header}${excerpt}${footer}`;
     }
 
@@ -94,7 +94,7 @@ export function validateVariant(content, platform) {
     };
   }
 
-  // 2. Validate hashtag count (occurrences of # followed by word characters or count of '#' occurrences)
+  // 2. Validate hashtag count (occurrences of # followed by word characters)
   const hashtagMatches = content.match(/#\w+/g) || [];
   const hashtagCount = hashtagMatches.length;
 

@@ -5,13 +5,13 @@
  * These rules will be enforced during variant generation, manual editing, and pre-publish validation.
  */
 export const PLATFORM_CONSTRAINTS = {
-  // Telegram: Long-form messaging suited for community channels and newsletters
-  telegram: {
-    // max_length: Standard character limit for a single Telegram message payload
-    max_length: 4096,
+  // Discord: Community messaging channels and announcement webhooks
+  discord: {
+    // max_length: Standard character limit for a Discord webhook message payload
+    max_length: 2000,
     // tone: Conversational, community-focused, and narrative style
     tone: 'casual',
-    // max_hashtags: Maximum recommended hashtags to prevent channel notification spam
+    // max_hashtags: Maximum recommended hashtags for discoverability without clutter
     max_hashtags: 5
   },
 

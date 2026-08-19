@@ -110,7 +110,7 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
       const res = await request(app)
         .post(`/posts/${testPost.id}/variants/generate`)
         .send({
-          platforms: ['telegram', 'instagram_unsupported']
+          platforms: ['discord', 'instagram_unsupported']
         });
 
       assert.equal(res.status, 400);
@@ -122,7 +122,7 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
       const res = await request(app)
         .post('/posts/9999999/variants/generate')
         .send({
-          platforms: ['telegram', 'mock_x']
+          platforms: ['discord', 'mock_x']
         });
 
       assert.equal(res.status, 404);
@@ -132,7 +132,7 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
       const res = await request(app)
         .post(`/posts/${testPost.id}/variants/generate`)
         .send({
-          platforms: ['telegram', 'mock_x']
+          platforms: ['discord', 'mock_x']
         });
 
       assert.equal(res.status, 201);
@@ -140,11 +140,11 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
       assert.equal(res.body.blocked.length, 0);
 
       // Verify draft status in response
-      const telegramVar = res.body.created.find(v => v.platform === 'telegram');
+      const discordVar = res.body.created.find(v => v.platform === 'discord');
       const mockXVar = res.body.created.find(v => v.platform === 'mock_x');
 
-      assert.ok(telegramVar);
-      assert.equal(telegramVar.status, 'draft');
+      assert.ok(discordVar);
+      assert.equal(discordVar.status, 'draft');
       assert.ok(mockXVar);
       assert.equal(mockXVar.status, 'draft');
 
@@ -170,14 +170,14 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
         const res = await request(app)
           .post(`/posts/${postForViolation.id}/variants/generate`)
           .send({
-            platforms: ['telegram', 'mock_x']
+            platforms: ['discord', 'mock_x']
           });
 
         assert.equal(res.status, 201);
         
-        // Telegram should pass, mock_x should be blocked
+        // Discord should pass, mock_x should be blocked
         assert.equal(res.body.created.length, 1);
-        assert.equal(res.body.created[0].platform, 'telegram');
+        assert.equal(res.body.created[0].platform, 'discord');
 
         assert.equal(res.body.blocked.length, 1);
         assert.equal(res.body.blocked[0].platform, 'mock_x');
@@ -186,7 +186,7 @@ describe('Stage 2: Variant Validation & Generation Suite', () => {
         // Crucial verification: Query database to verify mock_x was NEVER inserted into the variants table
         const dbVariants = await getVariantsByPostId(postForViolation.id);
         assert.equal(dbVariants.length, 1);
-        assert.equal(dbVariants[0].platform, 'telegram');
+        assert.equal(dbVariants[0].platform, 'discord');
 
         const mockXInDb = dbVariants.find(v => v.platform === 'mock_x');
         assert.equal(mockXInDb, undefined, 'Blocked variant must NEVER appear in the variants table');

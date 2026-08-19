@@ -37,9 +37,9 @@ describe('Stage 4: Adapter Architecture & Swap Proof Suite (Probe 6)', () => {
       'runPublishFlow must not reference MockLinkedInPublisher'
     );
     assert.equal(
-      harnessCode.includes('TelegramPublisher'),
+      harnessCode.includes('DiscordPublisher'),
       false,
-      'runPublishFlow must not reference TelegramPublisher'
+      'runPublishFlow must not reference DiscordPublisher'
     );
   });
 
@@ -88,14 +88,14 @@ describe('Stage 4: Adapter Architecture & Swap Proof Suite (Probe 6)', () => {
     );
   });
 
-  it('TelegramPublisher returns uniform error shape without throwing on invalid credentials', async () => {
-    // Unit test Telegram error resilience using invalid token instance without hitting real API
-    const { TelegramPublisher } = await import('../src/adapters/TelegramPublisher.js');
-    const dummyPublisher = new TelegramPublisher(null, null);
+  it('DiscordPublisher returns uniform error shape without throwing on missing webhook URL', async () => {
+    const { DiscordPublisher } = await import('../src/adapters/DiscordPublisher.js');
+    const dummyPublisher = new DiscordPublisher(null);
     const res = await dummyPublisher.publish('Test message');
 
     assert.equal(res.success, false);
     assert.equal(res.external_id, null);
     assert.ok(res.detail.error);
+    assert.match(res.detail.error, /Missing Discord configuration/);
   });
 });
