@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import ingestRouter from './routes/ingest.js';
 import generateVariantsRouter from './routes/generateVariants.js';
+import reviewVariantsRouter from './routes/reviewVariants.js';
 
 dotenv.config();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 // Routes
 app.use(ingestRouter);
 app.use(generateVariantsRouter);
+app.use(reviewVariantsRouter);
 
 // Health check
 app.get('/health', (req, res) => {
